@@ -1,18 +1,53 @@
-## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+# Sudoku - Bootcamp DIO GFT
 
-## Folder Structure
+![GitHub repo size](https://img.shields.io/github/repo-size/JWiltgen/SUDOKU---DIO-GFT)
+![GitHub language count](https://img.shields.io/github/languages/count/JWiltgen/SUDOKU---DIO-GFT)
+![GitHub top language](https://img.shields.io/github/languages/top/JWiltgen/SUDOKU---DIO-GFT)
+![GitHub last commit](https://img.shields.io/github/last-commit/JWiltgen/SUDOKU---DIO-GFT)
 
-The workspace contains two folders by default, where:
+Projeto desenvolvido como desafio do Bootcamp DIO - GFT, com o objetivo de praticar conceitos de Java, orientação a objetos e arquitetura MVC.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## ✨ Proposta
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Este projeto consiste em um jogo de Sudoku com interface gráfica, onde o usuário pode jogar, resolver automaticamente, verificar a solução e iniciar novos desafios. O código foi estruturado em pacotes seguindo o padrão MVC (Model-View-Controller), facilitando a manutenção e expansão.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## 📁 Estrutura do Projeto
 
-## Dependency Management
+- `src/model`: Lógica do jogo e validação do tabuleiro
+- `src/view`: Interface gráfica (Swing)
+- `src/controller`: Controle de eventos e integração entre modelo e visão
+- `src/App.java`: Ponto de entrada da aplicação
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## 🚀 Funcionalidades
+
+- Interface amigável para jogar Sudoku
+- Validação automática da solução
+- Resolução automática do tabuleiro
+- Geração de novo jogo exemplo
+- Código comentado e modularizado
+
+## 🛠️ Tecnologias Utilizadas
+
+- Java 8+
+- Swing (interface gráfica)
+- Padrão MVC
+
+## 💡 Como Executar
+
+1. Compile o projeto:
+	```
+	javac -d bin src/model/*.java src/view/*.java src/controller/*.java src/App.java
+	```
+2. Execute a aplicação:
+	```
+	java -cp bin App
+	```
+
+## 📚 Sobre o Bootcamp
+
+Projeto criado durante o Bootcamp DIO - GFT, com foco em desenvolvimento Java e boas práticas de programação.
+
+---
+
+Sinta-se à vontade para contribuir, sugerir melhorias ou relatar problemas!
