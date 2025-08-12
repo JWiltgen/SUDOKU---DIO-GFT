@@ -35,11 +35,13 @@ public class SudokuController {
         cell.setHorizontalAlignment(JTextField.CENTER);
         cell.setFont(new Font("Arial", Font.BOLD, 18));
         cell.setPreferredSize(new Dimension(view.CELL_SIZE, view.CELL_SIZE));
+        // Paleta: alterna entre #B2B0E8 e #7A85C1
         if ((row / 3 + col / 3) % 2 == 0) {
-            cell.setBackground(new Color(240, 240, 240));
+            cell.setBackground(new Color(178, 176, 232)); // #B2B0E8
         } else {
-            cell.setBackground(Color.WHITE);
+            cell.setBackground(new Color(122, 133, 193)); // #7A85C1
         }
+        cell.setForeground(new Color(26, 42, 128)); // #1A2A80
         cell.addKeyListener(new KeyAdapter() {
             @Override
             public void keyTyped(KeyEvent e) {
@@ -70,11 +72,11 @@ public class SudokuController {
     // Cria o painel da grade do Sudoku (9x9)
     private JPanel createSudokuGrid() {
         JPanel mainGrid = new JPanel(new GridLayout(3, 3, 2, 2));
-        mainGrid.setBackground(Color.BLACK);
+        mainGrid.setBackground(new Color(59, 56, 160)); // #3B38A0
         mainGrid.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         for (int box = 0; box < 9; box++) {
             JPanel subGrid = new JPanel(new GridLayout(3, 3, 1, 1));
-            subGrid.setBackground(Color.BLACK);
+            subGrid.setBackground(new Color(59, 56, 160)); // #3B38A0
             for (int cell = 0; cell < 9; cell++) {
                 int row = (box / 3) * 3 + (cell / 3);
                 int col = (box % 3) * 3 + (cell % 3);
@@ -89,10 +91,11 @@ public class SudokuController {
     private JPanel createButtonPanel() {
         JPanel panel = new JPanel(new FlowLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
-        JButton newGameBtn = createButton("NOVO JOGO", new Color(76, 175, 80));
-        JButton clearBtn = createButton("LIMPAR", new Color(255, 152, 0));
-        JButton checkBtn = createButton("VERIFICAR", new Color(156, 39, 176));
-        JButton solveBtn = createButton("RESOLVER", new Color(33, 150, 243));
+        panel.setBackground(new Color(178, 176, 232)); // #B2B0E8
+        JButton newGameBtn = createButton("NOVO JOGO", new Color(26, 42, 128)); // #1A2A80
+        JButton clearBtn = createButton("LIMPAR", new Color(59, 56, 160)); // #3B38A0
+        JButton checkBtn = createButton("VERIFICAR", new Color(122, 133, 193)); // #7A85C1
+        JButton solveBtn = createButton("RESOLVER", new Color(178, 176, 232)); // #B2B0E8
         newGameBtn.addActionListener(_ -> newGame());
         clearBtn.addActionListener(_ -> clearGrid());
         checkBtn.addActionListener(_ -> checkSolution());
@@ -108,7 +111,12 @@ public class SudokuController {
     private JButton createButton(String text, Color color) {
         JButton button = new JButton(text);
         button.setBackground(color);
-        button.setForeground(Color.WHITE);
+        // Botão "RESOLVER" (cor clara) recebe texto escuro
+        if (color.equals(new Color(178, 176, 232))) {
+            button.setForeground(new Color(26, 42, 128)); // #1A2A80
+        } else {
+            button.setForeground(Color.WHITE);
+        }
         button.setFont(new Font("Arial", Font.BOLD, 12));
         button.setPreferredSize(new Dimension(100, 30));
         button.setFocusPainted(false);
@@ -146,7 +154,9 @@ public class SudokuController {
                 if (puzzle[i][j] != 0) {
                     view.grid[i][j].setText(String.valueOf(puzzle[i][j]));
                     view.grid[i][j].setEditable(false);
-                    view.grid[i][j].setBackground(new Color(200, 200, 200));
+                    // Células fixas: cor #3B38A0, texto branco
+                    view.grid[i][j].setBackground(new Color(59, 56, 160));
+                    view.grid[i][j].setForeground(Color.WHITE);
                 }
             }
         }
@@ -160,11 +170,13 @@ public class SudokuController {
             for (int j = 0; j < view.GRID_SIZE; j++) {
                 view.grid[i][j].setText("");
                 view.grid[i][j].setEditable(true);
+                // Paleta: alterna entre #B2B0E8 e #7A85C1
                 if ((i / 3 + j / 3) % 2 == 0) {
-                    view.grid[i][j].setBackground(new Color(240, 240, 240));
+                    view.grid[i][j].setBackground(new Color(178, 176, 232));
                 } else {
-                    view.grid[i][j].setBackground(Color.WHITE);
+                    view.grid[i][j].setBackground(new Color(122, 133, 193));
                 }
+                view.grid[i][j].setForeground(new Color(26, 42, 128));
             }
         }
     }
